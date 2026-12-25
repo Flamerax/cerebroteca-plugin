@@ -11,7 +11,12 @@ The plugin installs no programs, hooks or scripts on your computer.
 
 ## Getting started
 
-1. Install the plugin. You need a Cerebro • Teca account.
+1. Install the plugin. You need a Cerebro • Teca account. In Claude Code:
+
+   ```text
+   /plugin install cerebroteca --marketplace Flamerax/cerebroteca-plugin
+   ```
+
 2. Sign in when the assistant asks, choose **look up and learn** or **look up only**, and authorize.
 3. Ask: "What do you know about my preferences? Cite the note."
 
