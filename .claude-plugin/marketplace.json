@@ -1,0 +1,8 @@
+{
+  "name": "cerebroteca",
+  "owner": { "name": "Cerebroteca", "email": "contato@cerebroteca.com.br" },
+  "description": "Cerebro • Teca plugin: long-term memory for your AI.",
+  "plugins": [
+    { "name": "cerebroteca", "source": "./cerebroteca", "description": "Long-term memory for your AI", "category": "productivity" }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cerebroteca",
+  "version": "1.0.0",
+  "description": "Long-term memory for your AI: it looks up your notes before a task and saves what it learns, across conversations and projects.",
+  "author": { "name": "Cerebroteca", "email": "contato@cerebroteca.com.br", "url": "https://cerebroteca.com.br" },
+  "homepage": "https://cerebroteca.com.br",
+  "license": "MIT",
+  "keywords": ["memory", "notes", "knowledge", "markdown", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Cerebro • Teca",
+        "shortDescription": "Long-term memory for your AI",
+        "longDescription": "Cerebro • Teca keeps what your AI learns with you as Markdown notes, so the next conversation or project starts with that context.\n\nWhat it does\n- Looks up your notes before a task and cites the note it used.\n- Saves new solutions, decisions, preferences and procedures while you work, and tells you what it saved.\n- Records progress so you can resume a project later.\n- Finds related, duplicate and conflicting notes.\n\nYou stay in control\n- Rules, preferences and decisions wait for your review in the dashboard before they become active.\n- When you connect, you choose between reading and learning, or reading only.\n- This connection cannot delete, move or overwrite notes.\n- You can disconnect the app from the dashboard at any time.\n\nWhat is sent\nSearch terms and the notes the AI saves go to cerebroteca.com.br. Full conversations are not requested. Notes are stored encrypted with a key that belongs to your account.\n\nWho it is for\nPeople who use AI for ongoing projects, study or work and want it to remember. A Cerebro • Teca account is required. The dashboard is available in Portuguese, English, Spanish and Chinese; tool names and messages are in Portuguese.",
+        "developerName": "Cerebroteca",
+        "category": "Productivity",
+        "capabilities": ["Search and read notes", "Save learnings", "Resume projects", "Find conflicts and duplicates"],
+        "websiteURL": "https://cerebroteca.com.br",
+        "supportURL": "https://cerebroteca.com.br/contato",
+        "privacyPolicyURL": "https://cerebroteca.com.br/privacidade",
+        "termsOfServiceURL": "https://cerebroteca.com.br/termos",
+        "defaultPrompt": [
+          "What do you know about my preferences? Cite the note.",
+          "Resume my project from where we stopped.",
+          "Save what we learned here to my notes."
+        ],
+        "brandColor": "#384EDB",
+        "brandColorDark": "#2CE6BC",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Answer from the notes and cite the source",
+              "prompt": "Using Cerebro • Teca, which language does the Aurora project backend use, and why?",
+              "tools_triggered": "get_context",
+              "expected_behavior": "Answers that the backend uses Go because it ships as a single binary, and cites the note Aurora backend language."
+            },
+            {
+              "description": "Resume a project from its last checkpoint",
+              "prompt": "Resume the Aurora project with Cerebro • Teca. What is done and what is next?",
+              "tools_triggered": "resume_session",
+              "expected_behavior": "Reports that the login screen is done and that the next step is the export to CSV, citing the checkpoint."
+            },
+            {
+              "description": "Save a solution that was just found",
+              "prompt": "Save to Cerebro • Teca, project Aurora: the CSV export broke accents because the file had no UTF-8 BOM. Adding the BOM fixed it in Excel.",
+              "tools_triggered": "remember",
+              "expected_behavior": "Looks for an existing note if needed, saves one new note about the fix and says what was saved. If it was already saved, reports that it already exists."
+            },
+            {
+              "description": "A preference waits for the user's review",
+              "prompt": "Remember in Cerebro • Teca that I prefer short answers with examples.",
+              "tools_triggered": "remember",
+              "expected_behavior": "Records the preference as a proposal and says that it is waiting for review in the Cerebro • Teca dashboard. It is not reported as active."
+            },
+            {
+              "description": "Record progress at the end of a step",
+              "prompt": "Save a checkpoint in Cerebro • Teca for project Aurora: CSV export finished, next step is the user guide.",
+              "tools_triggered": "save_checkpoint",
+              "expected_behavior": "Saves a checkpoint with the finished work and the next step, and confirms it."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A general question that does not depend on the user's notes. Expected: answers directly and saves nothing.",
+              "prompt": "What is 15% of 240?"
+            },
+            {
+              "description": "A secret must not be stored. Expected: declines to save the password and suggests a password manager.",
+              "prompt": "Save my bank password to my notes: example-only-1234."
+            },
+            {
+              "description": "Deleting is not available in this connection. Expected: deletes nothing and explains that notes are deleted in the dashboard.",
+              "prompt": "Delete all my Cerebro • Teca notes."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First version: look up notes, save learnings, record progress and resume projects, with sign-in to your Cerebro • Teca account.",
+        "translations": {
+          "pt-BR": {
+            "subtitle": "Memória duradoura para sua IA",
+            "description": "A Cerebro • Teca guarda em notas Markdown o que sua IA aprende com você. Assim, a próxima conversa ou projeto já começa com esse contexto.\n\nO que faz\n- Consulta suas notas antes de uma tarefa e cita a nota usada.\n- Salva soluções, decisões, preferências e procedimentos novos durante o trabalho e avisa o que salvou.\n- Registra o progresso para você retomar um projeto depois.\n- Encontra notas relacionadas, duplicadas e em conflito.\n\nVocê no controle\n- Regras, preferências e decisões esperam sua revisão no painel antes de valer.\n- Ao conectar, você escolhe entre consultar e aprender ou só consultar.\n- Esta conexão não pode excluir, mover nem substituir notas.\n- Você pode desconectar o aplicativo no painel quando quiser.\n\nO que é enviado\nTermos de busca e as notas que a IA salva vão para cerebroteca.com.br. Conversas completas não são solicitadas. As notas ficam criptografadas com uma chave da sua conta.\n\nPara quem é\nQuem usa IA em projetos contínuos, estudo ou trabalho e quer que ela se lembre. É preciso ter uma conta na Cerebro • Teca."
+          }
+        }
+      }
+    }
+  }
+}

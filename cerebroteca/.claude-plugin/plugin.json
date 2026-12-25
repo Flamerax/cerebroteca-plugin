@@ -1,0 +1,15 @@
+{
+  "name": "cerebroteca",
+  "displayName": "Cerebro • Teca",
+  "version": "1.0.0",
+  "description": "Long-term memory for your AI: it looks up your notes before a task and saves what it learns, across conversations and projects.",
+  "author": { "name": "Cerebroteca", "email": "contato@cerebroteca.com.br", "url": "https://cerebroteca.com.br" },
+  "homepage": "https://cerebroteca.com.br",
+  "license": "MIT",
+  "keywords": ["memory", "notes", "knowledge", "markdown", "mcp"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://cerebroteca.com.br/documentacao",
+  "supportUrl": "https://cerebroteca.com.br/contato",
+  "privacyPolicyUrl": "https://cerebroteca.com.br/privacidade",
+  "termsOfServiceUrl": "https://cerebroteca.com.br/termos"
+}

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "cerebroteca": { "type": "http", "url": "https://cerebroteca.com.br/mcp" }
+  }
+}
